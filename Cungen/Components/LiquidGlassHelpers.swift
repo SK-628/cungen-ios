@@ -2,7 +2,7 @@ import SwiftUI
 import UIKit
 
 /// 兼容 iOS 26 原生 Liquid Glass 与 iOS 18 毛玻璃回退的修饰器
-struct AdaptiveLiquidGlassModifier<S: Shape>: ViewModifier {
+struct AdaptiveLiquidGlassModifier<S: InsettableShape>: ViewModifier {
     let shape: S
     var isInteractive: Bool = true
     var tintColor: Color? = nil
@@ -51,7 +51,7 @@ struct AdaptiveLiquidGlassModifier<S: Shape>: ViewModifier {
 }
 
 extension View {
-    func adaptiveLiquidGlass<S: Shape>(
+    func adaptiveLiquidGlass<S: InsettableShape>(
         in shape: S = Capsule(),
         interactive: Bool = true,
         tint: Color? = nil
